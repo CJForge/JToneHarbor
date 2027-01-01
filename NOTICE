@@ -1,0 +1,62 @@
+JToneHarbor · 铃声台 | 1.0.0-beta.1 | Windows x64
+Copyright (C) 2027 CJForge and contributors
+SPDX-License-Identifier: GPL-3.0-only
+
+本项目的原创程序代码按 GNU GPL 第 3 版许可，不包含后续版本自动授权。
+官方版本免费提供，无需账号；GPL 允许商业使用和收费再分发。分发受许可约束
+的版本须履行相应的源码、版权及许可义务。本程序不提供担保。完整条款见 LICENSE。
+此授权不改变第三方软件、字体及用户导入媒体的权利归属或许可。
+
+JToneHarbor is free software: you can redistribute it and/or modify it
+under the terms of the GNU General Public License as published by the Free
+Software Foundation, version 3 of the License only. It is distributed in the
+hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied
+warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See LICENSE.
+
+对应源码 / Corresponding source
+本地候选的程序、应用源码、音频工具源码应放在同一分发位置，分别为：
+JToneHarbor-1.0.0-beta.1-win64.zip
+JToneHarbor-1.0.0-beta.1-source.zip
+JToneHarbor-1.0.0-beta.1-audio-sources.zip
+Provide both source archives alongside the binary without additional charge.
+The app source includes version locks and build scripts. For Windows x64 use
+Node.js 22.23.4, npm, stable Rust MSVC with Visual Studio C++ build tools,
+Windows SDK and WebView2 Runtime. In a fresh application source directory run
+npm ci, npm test, npm run build. Build the audio tools as described below or
+set JTONEHARBOR_FFMPEG_DIR to their build output (out/audio/resources).
+Set JTONEHARBOR_TEST_VIDEO and JTONEHARBOR_TEST_DUAL to the two generated test
+inputs shown in .github/workflows/windows-candidate.yml. Run
+node scripts/build-desktop.mjs and node scripts/stage-candidate.mjs.
+Use a fresh output directory; the staging step does not replace prior builds.
+
+独立音频工具 / Standalone audio tools
+The app invokes ffmpeg.exe and ffprobe.exe as separate local processes.
+FFmpeg 9.0.2 (https://ffmpeg.org/) is distributed under LGPL-3.0-or-later
+in this build. This build uses LAME 3.100 (https://lame.sourceforge.io/),
+libogg 1.3.6 and libvorbis 1.3.7 (Xiph.org), and OpenCORE AMR 0.1.6.
+See resources/licenses for the FFmpeg, LAME, Xiph and OpenCORE notices and
+licenses. This software is based in part on the work of the Independent JPEG
+Group. No patches to those upstream source files are applied by our script.
+The audio source archive contains the upstream archives, SHA256SUMS,
+configuration, toolchain details and build-audio.sh. To rebuild from those
+archives, extract the audio source ZIP separately. In the application source
+root use a MinGW64 shell with GCC, make, pkg-config, NASM and standard build
+tools, or the Linux cross toolchain in the Windows candidate workflow. Set
+SOURCE_DIR to the absolute extracted audio-sources directory and run
+bash scripts/build-audio.sh. For a modified library, substitute its source
+and update the matching archive checksum in a local copy of the script;
+rebuild both tools and replace the corresponding executables in resources.
+The terms of the respective licenses govern modification and relinking.
+
+其他组件 / Other components
+In the portable build, resources/licenses also contains the notices for
+React, React DOM, Scheduler, wavesurfer.js, Tauri JS bindings and dialog
+plugin, Noto Sans SC and IBM Plex Mono. The fonts retain their SIL OFL 1.1
+licenses. See package-lock.json in the application source for locked versions.
+Rust notices and source locations are in third-party/RUST-NOTICES.txt.
+option-ext 0.2.0 is included unmodified under MPL-2.0; its corresponding
+source is in third-party/option-ext-0.2.0.crate (a gzip-compressed tar file).
+The WebView2 SDK 1.0.3800.47 loader is covered by third-party/SDK-LICENSE.txt
+and third-party/SDK-NOTICE.txt. The Microsoft WebView2 Runtime is a separate
+system prerequisite, not shipped here. Third-party components retain their
+respective terms. No license to user-supplied media is granted.

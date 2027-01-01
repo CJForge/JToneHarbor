@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="360" viewBox="0 0 1440 360" role="img" aria-labelledby="name desc">
+  <title id="name">JToneHarbor · 铃声台</title>
+  <desc id="desc">把喜欢的那一句，做成你的铃声。A 40-second selection between two markers on an illustrative waveform.</desc>
+  <defs>
+    <pattern id="ticks" width="42" height="13" patternUnits="userSpaceOnUse">
+      <path d="M0 0v13M14 7v6M28 7v6" stroke="#87908f" stroke-width="2"/>
+    </pattern>
+    <path id="wave" d="M0-14v28M10-24v48M20-19v38M30-31v62M40-47v94M50-35v70M60-28v56M70-33v66M80-17v34M90-23v46M100-13v26M110-7v14M120-10v20M130-6v12M140-24v48M150-42v84M160-35v70M170-65v130M180-76v152M190-50v100M200-62v124M210-40v80M220-34v68M230-47v94M240-26v52M250-37v74M260-21v42M270-17v34M280-24v48M290-12v24M300-8v16M310-23v46M320-39v78M330-31v62M340-52v104M350-74v148M360-61v122M370-82v164M380-67v134M390-53v106M400-60v120M410-33v66M420-40v80M430-24v48M440-34v68M450-17v34M460-21v42M470-9v18M480-6v12M490-15v30M500-29v58M510-23v46M520-50v100M530-42v84M540-32v64M550-38v76M560-22v44M570-14v28M580-18v36M590-9v18M600-5v10"/>
+    <clipPath id="selection"><rect x="137" y="-95" width="336" height="190"/></clipPath>
+  </defs>
+  <rect width="1440" height="360" rx="24" fill="#15181b"/>
+  <g font-family="'Segoe UI', Arial, 'Microsoft YaHei UI', 'PingFang SC', sans-serif" fill="#f2f2ed">
+    <circle cx="103" cy="141" r="33" fill="none" stroke="#f2f2ed" stroke-width="10"/>
+    <circle cx="128" cy="116" r="10" fill="#e0442b"/>
+    <text x="168" y="163" font-size="66" font-weight="700" letter-spacing="-2">JToneHarbor</text>
+    <text x="600" y="159" font-size="36" font-weight="600" letter-spacing="3">铃声台</text>
+    <text x="67" y="235" font-size="34" letter-spacing="2">把喜欢的那一句，做成你的铃声。</text>
+  </g>
+  <g transform="translate(770 180)">
+    <rect x="-31" y="-117" width="630" height="13" fill="url(#ticks)"/>
+    <rect x="137" y="-95" width="336" height="190" fill="#e0442b" opacity=".12"/>
+    <g fill="none" stroke-width="6" stroke-linecap="round">
+      <use href="#wave" stroke="#788482"/>
+      <use href="#wave" stroke="#f2f2ed" clip-path="url(#selection)"/>
+    </g>
+    <path d="M137-95V95M473-95V95" stroke="#ff6044" stroke-width="3"/>
+    <path fill="#ff6044" d="M135-96h17l-17 19ZM475 96h-17l17-19Z"/>
+    <g fill="#d7dcd8" font-family="'IBM Plex Mono', Consolas, monospace" font-size="20" text-anchor="middle">
+      <text x="137" y="127">00:44.0</text><text x="473" y="127">01:24.0</text>
+    </g>
+  </g>
+</svg>

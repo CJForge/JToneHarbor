@@ -1,0 +1,64 @@
+name: JToneHarbor Windows candidate
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audio:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Build offline Windows audio tools from pinned sources
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends g++-mingw-w64-x86-64-win32 nasm pkg-config ffmpeg
+          bash scripts/build-audio.sh
+          ffmpeg -nostdin -v error -f lavfi -i color=size=64x64:rate=5:duration=2 -f lavfi -i sine=frequency=431:duration=2 -f lavfi -i sine=frequency=887:duration=2 -map 0:v -map 1:a -map 2:a -c:v mpeg4 -c:a:0 aac -c:a:1 libmp3lame -shortest out/audio/dual.mkv
+          ffmpeg -nostdin -v error -f lavfi -i testsrc=size=64x64:rate=10:duration=2 -f lavfi -i sine=frequency=440:duration=2 -c:v mpeg4 -c:a aac -shortest out/audio/fixture.mp4
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: audio-build-input
+          path: |
+            out/audio/resources/
+            out/audio/fixture.mp4
+            out/audio/dual.mkv
+          if-no-files-found: error
+          retention-days: 3
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: corresponding-audio-sources
+          path: out/audio/sources/
+          if-no-files-found: error
+  windows:
+    needs: audio
+    runs-on: windows-2022
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '22.23.4'
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          name: audio-build-input
+          path: out/audio
+      - name: Test and build Windows x64
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $env:JTONEHARBOR_FFMPEG_DIR = (Resolve-Path 'out/audio/resources').Path
+          $env:JTONEHARBOR_TEST_VIDEO = (Resolve-Path 'out/audio/fixture.mp4').Path
+          $env:JTONEHARBOR_TEST_DUAL = (Resolve-Path 'out/audio/dual.mkv').Path
+          node scripts/check-audio.mjs && npm ci && npm test && npm run build && node scripts/build-desktop.mjs
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          node scripts/stage-candidate.mjs
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: JToneHarbor-windows-x64-test-only
+          path: out/JToneHarbor-*/
+          if-no-files-found: error

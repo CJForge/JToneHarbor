@@ -1,0 +1,28 @@
+[package]
+name = "jtoneharbor"
+version = "1.0.0-beta.1"
+description = "铃声台 - 桌面铃声制作工具"
+authors = ["CJForge"]
+license = "GPL-3.0-only"
+edition = "2021"
+
+[lib]
+name = "jtoneharbor_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[features]
+custom-protocol = ["tauri/custom-protocol"]
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.release]
+lto = "thin"
+strip = "symbols"
+opt-level = "s"
